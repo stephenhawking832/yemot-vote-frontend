@@ -1,16 +1,16 @@
 // src/services/votingService.js
 
-import axios from 'axios';
+import axios from 'axios'
 
 // --- IMPORTANT ---
 // Replace '<your_server_address>' with the actual address of your API.
 // For local development, this might be 'localhost:8000' or similar.
 const apiClient = axios.create({
-  baseURL: 'http://<your_server_address>/api/v1',
+  baseURL: 'http://127.0.0.1:8000/api/v1',
   headers: {
-    'Content-Type': 'application/json'
-  }
-});
+    'Content-Type': 'application/json',
+  },
+})
 
 // --- Voter Endpoints ---
 
@@ -20,9 +20,8 @@ const apiClient = axios.create({
  * @returns {Promise} Axios response promise.
  */
 export const addVoter = (voterData) => {
-  return apiClient.post('/voters/', voterData);
-};
-
+  return apiClient.post('/voters/', voterData)
+}
 
 // --- Vote Event Endpoints ---
 
@@ -32,9 +31,8 @@ export const addVoter = (voterData) => {
  * @returns {Promise} Axios response promise.
  */
 export const getEventCandidates = (voteId) => {
-  return apiClient.get(`/votes/${voteId}/candidates/`);
-};
-
+  return apiClient.get(`/votes/${voteId}/candidates/`)
+}
 
 // --- Results Endpoints ---
 
@@ -44,5 +42,5 @@ export const getEventCandidates = (voteId) => {
  * @returns {Promise} Axios response promise.
  */
 export const getVoteResults = (voteId) => {
-  return apiClient.get(`/votes/${voteId}/results/`);
-};
+  return apiClient.get(`/votes/${voteId}/results/`)
+}
